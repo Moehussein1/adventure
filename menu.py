@@ -1,4 +1,7 @@
 def Menu():
     print("En kul meny")
-    print("Skriv 1 för 2")
-    print("Skriv 2 för 1")
+    print("Skriv 1 för att träna")
+    print("Skriv 2 för att avsluta")
+
+    choice = input("Ditt val: ")
+    return choice
