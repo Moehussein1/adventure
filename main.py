@@ -4,10 +4,17 @@ import menu
 strength = 34
 counter = 0
 
-strength, counter = shop.LearningAcademy(strength, counter)
-print("Nu är min strength", strength, counter)
+print("Välkommen till träningsakademin!")
+print("Din styrka är", strength)
 
-menu.Menu()
+choice = menu.Menu()
 
-strength, counter = shop.LearningAcademy(strength, counter)
-print("Nu är min strength", strength)
+if choice == "1":
+    strength, counter = shop.LearningAcademy(strength, counter)
+    print("Du har tränat!")
+    print("Din styrka är nu", strength)
+    print("Antal träningspass:", counter)
+elif choice == "2":
+    print("Du avslutade äventyret.")
+else:
+    print("Det valet finns inte.")
