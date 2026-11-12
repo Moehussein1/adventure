@@ -67,9 +67,38 @@ def main(page: ft.Page):
 
     def cross_bridge(e):
         if player["strength"] >= 50:
-            show_bridge(message="Du lyckas gå över bron!")
+            show_forest()
         else:
             show_bridge(message="Du är inte tillräckligt stark ännu. Träna mer!")
+
+    def show_forest(e=None):
+        page.controls.clear()
+        page.add(
+            ft.Column(
+                controls=[
+                    ft.Text("Skogen", size=28),
+                    ft.Text("Du har kommit över bron och gått in i skogen."),
+                    ft.Button("Gå till ruinen", on_click=show_ruin),
+                    ft.Button("Tillbaka till bron", on_click=show_bridge),
+                ],
+                spacing=20,
+            )
+        )
+        page.update()
+
+    def show_ruin(e=None):
+        page.controls.clear()
+        page.add(
+            ft.Column(
+                controls=[
+                    ft.Text("Ruinen", size=28),
+                    ft.Text("Du hittar en gammal ruin i skogen."),
+                    ft.Button("Tillbaka till skogen", on_click=show_forest),
+                ],
+                spacing=20,
+            )
+        )
+        page.update()
 
     show_start()
 
