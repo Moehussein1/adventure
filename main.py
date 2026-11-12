@@ -1,6 +1,6 @@
 import flet as ft
 import shop
-
+import story
 
 def main(page: ft.Page):
     page.title = "Träningsakademin"
@@ -67,7 +67,7 @@ def main(page: ft.Page):
         page.update()
 
     def cross_bridge(e):
-        if player["strength"] >= 50:
+        if story.can_cross_bridge(player["strength"]):
             show_forest()
         else:
             show_bridge(message="Du är inte tillräckligt stark ännu. Träna mer!")
