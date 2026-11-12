@@ -2,6 +2,7 @@ import flet as ft
 import shop
 import story
 
+
 def main(page: ft.Page):
     page.title = "Träningsakademin"
     page.padding = 30
@@ -88,7 +89,7 @@ def main(page: ft.Page):
         page.update()
 
     def search_ruin(e):
-        player["points"] += 10
+        player["points"] = story.add_ruin_points(player["points"])
         show_ending()
 
     def show_ending(e=None):
