@@ -9,6 +9,7 @@ def main(page: ft.Page):
     player = {
         "strength": 34,
         "counter": 0,
+        "points": 0,
     }
 
     def show_start(e=None):
@@ -86,6 +87,30 @@ def main(page: ft.Page):
         )
         page.update()
 
+    def search_ruin(e):
+        player["points"] += 10
+        show_ending()
+
+    def show_ending(e=None):
+        page.controls.clear()
+        page.add(
+            ft.Column(
+                controls=[
+                    ft.Text("Äventyret är slut!", size=28),
+                    ft.Text(f"Du fick {player['points']} poäng."),
+                    ft.Button("Börja om", on_click=restart),
+                ],
+                spacing=20,
+            )
+        )
+        page.update()
+
+    def restart(e):
+        player["strength"] = 34
+        player["counter"] = 0
+        player["points"] = 0
+        show_start()
+
     def show_ruin(e=None):
         page.controls.clear()
         page.add(
@@ -93,6 +118,7 @@ def main(page: ft.Page):
                 controls=[
                     ft.Text("Ruinen", size=28),
                     ft.Text("Du hittar en gammal ruin i skogen."),
+                    ft.Button("Undersök ruinen", on_click=search_ruin),
                     ft.Button("Tillbaka till skogen", on_click=show_forest),
                 ],
                 spacing=20,
