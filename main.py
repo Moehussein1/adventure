@@ -5,7 +5,7 @@ import story
 
 def main(page: ft.Page):
     page.title = "Träningsakademin"
-    page.padding = 30
+    page.padding = 0
 
     player = {
         "strength": 34,
@@ -16,13 +16,30 @@ def main(page: ft.Page):
     def show_start(e=None):
         page.controls.clear()
         page.add(
-            ft.Column(
+            ft.Stack(
+                expand=True,
+                fit=ft.StackFit.EXPAND,
+                alignment=ft.Alignment.CENTER,
                 controls=[
-                    ft.Text("Träningsakademin", size=32),
-                    ft.Text("Välkommen till ditt äventyr!"),
-                    ft.Button("Starta", on_click=show_academy),
+                    ft.Image(
+                        src="assets/academy.png",
+                        fit=ft.BoxFit.COVER,
+                    ),
+                    ft.Container(
+                        bgcolor=ft.Colors.BLACK_54,
+                        padding=25,
+                        border_radius=12,
+                        content=ft.Column(
+                            controls=[
+                                ft.Text("Träningsakademin", size=32),
+                                ft.Text("Välkommen till ditt äventyr!"),
+                                ft.Button("Starta", on_click=show_academy),
+                            ],
+                            spacing=20,
+                            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                        ),
+                    ),
                 ],
-                spacing=20,
             )
         )
         page.update()
