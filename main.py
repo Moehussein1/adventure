@@ -1,6 +1,7 @@
 import flet as ft
 import shop
 import story
+from Scener.Start import show_start
 
 
 def main(page: ft.Page):
@@ -21,38 +22,6 @@ def main(page: ft.Page):
         elevation=3,
         text_style=ft.TextStyle(size=16, weight=ft.FontWeight.BOLD),
     )
-
-    def show_start(e=None):
-        page.controls.clear()
-        page.add(
-            ft.Stack(
-                expand=True,
-                fit=ft.StackFit.EXPAND,
-                alignment=ft.Alignment.CENTER,
-                controls=[
-                    ft.Image(src="assets/academy.png", fit=ft.BoxFit.COVER),
-                    ft.Container(
-                        bgcolor=ft.Colors.BLACK_54,
-                        padding=25,
-                        border_radius=12,
-                        content=ft.Column(
-                            controls=[
-                                ft.Text("Träningsakademin", size=32),
-                                ft.Text("Välkommen till ditt äventyr!"),
-                                ft.Button(
-                                    "Starta",
-                                    on_click=show_academy,
-                                    style=button_style,
-                                ),
-                            ],
-                            spacing=20,
-                            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                        ),
-                    ),
-                ],
-            )
-        )
-        page.update()
 
     def show_academy(e=None):
         page.controls.clear()
@@ -84,7 +53,7 @@ def main(page: ft.Page):
                                 ),
                                 ft.Button(
                                     "Till startsidan",
-                                    on_click=show_start,
+                                    on_click=open_start,
                                     style=button_style,
                                 ),
                             ],
@@ -96,6 +65,9 @@ def main(page: ft.Page):
             )
         )
         page.update()
+
+    def open_start(e=None):
+        show_start(page, button_style, show_academy)
 
     def train(e):
         player["strength"], player["counter"] = shop.LearningAcademy(
@@ -213,7 +185,7 @@ def main(page: ft.Page):
         player["strength"] = 34
         player["counter"] = 0
         player["points"] = 0
-        show_start()
+        open_start()
 
     def show_ruin(e=None):
         page.controls.clear()
@@ -252,7 +224,7 @@ def main(page: ft.Page):
         )
         page.update()
 
-    show_start()
+    open_start()
 
 
 ft.run(main)
