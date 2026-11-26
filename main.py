@@ -4,6 +4,8 @@ import story
 from Scener.Start import show_start
 from Scener.academy import show_academy
 from Scener.bridge import show_bridge as bridge_scene
+from Scener.forest import show_forest as forest_scene
+
 
 
 
@@ -47,6 +49,9 @@ def main(page: ft.Page):
     def open_start(e=None):
         show_start(page, button_style, open_academy)
 
+    def open_forest(    e=None):
+        forest_scene(page, button_style, show_ruin, open_bridge)
+
     def train(e):
         player["strength"], player["counter"] = shop.LearningAcademy(
             player["strength"],
@@ -56,48 +61,9 @@ def main(page: ft.Page):
 
     def cross_bridge(e):
         if story.can_cross_bridge(player["strength"]):
-            show_forest()
+            open_forest()
         else:
             open_bridge(message="Du är inte tillräckligt stark ännu. Träna mer!")
-
-    def show_forest(e=None):
-        page.controls.clear()
-        page.add(
-            ft.Stack(
-                expand=True,
-                fit=ft.StackFit.EXPAND,
-                alignment=ft.Alignment.CENTER,
-                controls=[
-                    ft.Image(src="assets/forest.png", fit=ft.BoxFit.COVER),
-                    ft.Container(
-                        bgcolor=ft.Colors.BLACK_54,
-                        padding=25,
-                        border_radius=12,
-                        content=ft.Column(
-                            controls=[
-                                ft.Text("Skogen", size=28),
-                                ft.Text(
-                                    "Du har kommit över bron och gått in i skogen."
-                                ),
-                                ft.Button(
-                                    "Gå till ruinen",
-                                    on_click=show_ruin,
-                                    style=button_style,
-                                ),
-                                ft.Button(
-                                    "Tillbaka till bron",
-                                    on_click=open_bridge,
-                                    style=button_style,
-                                ),
-                            ],
-                            spacing=20,
-                            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                        ),
-                    ),
-                ],
-            )
-        )
-        page.update()
 
     def search_ruin(e):
         player["points"] = story.add_ruin_points(player["points"])
@@ -151,7 +117,7 @@ def main(page: ft.Page):
                                 ),
                                 ft.Button(
                                     "Tillbaka till skogen",
-                                    on_click=show_forest,
+                                    on_click=open_forest,
                                     style=button_style,
                                 ),
                             ],
