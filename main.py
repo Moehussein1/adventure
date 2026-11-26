@@ -3,6 +3,8 @@ import shop
 import story
 from Scener.Start import show_start
 from Scener.academy import show_academy
+from Scener.bridge import show_bridge as bridge_scene
+
 
 
 def main(page: ft.Page):
@@ -30,8 +32,16 @@ def main(page: ft.Page):
             player,
             button_style,
             train,
-            show_bridge,
+            open_bridge,
             open_start,
+        )
+    def open_bridge(e=None, message=""):
+        bridge_scene(
+            page,
+            button_style,
+            cross_bridge,
+            open_academy,
+            message,
         )
 
     def open_start(e=None):
@@ -44,49 +54,11 @@ def main(page: ft.Page):
         )
         open_academy()
 
-    def show_bridge(e=None, message=""):
-        page.controls.clear()
-        page.add(
-            ft.Stack(
-                expand=True,
-                fit=ft.StackFit.EXPAND,
-                alignment=ft.Alignment.CENTER,
-                controls=[
-                    ft.Image(src="assets/bridge.png", fit=ft.BoxFit.COVER),
-                    ft.Container(
-                        bgcolor=ft.Colors.BLACK_54,
-                        padding=25,
-                        border_radius=12,
-                        content=ft.Column(
-                            controls=[
-                                ft.Text("Bron", size=28),
-                                ft.Text("En vandrare står vid bron."),
-                                ft.Text(message),
-                                ft.Button(
-                                    "Försök gå över",
-                                    on_click=cross_bridge,
-                                    style=button_style,
-                                ),
-                                ft.Button(
-                                    "Tillbaka till akademin",
-                                    on_click=open_academy,
-                                    style=button_style,
-                                ),
-                            ],
-                            spacing=20,
-                            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                        ),
-                    ),
-                ],
-            )
-        )
-        page.update()
-
     def cross_bridge(e):
         if story.can_cross_bridge(player["strength"]):
             show_forest()
         else:
-            show_bridge(message="Du är inte tillräckligt stark ännu. Träna mer!")
+            open_bridge(message="Du är inte tillräckligt stark ännu. Träna mer!")
 
     def show_forest(e=None):
         page.controls.clear()
@@ -114,7 +86,7 @@ def main(page: ft.Page):
                                 ),
                                 ft.Button(
                                     "Tillbaka till bron",
-                                    on_click=show_bridge,
+                                    on_click=open_bridge,
                                     style=button_style,
                                 ),
                             ],
