@@ -9,7 +9,6 @@ from Scener.ruin import show_ruin as ruin_scene
 from Scener.ending import show_ending as ending_scene
 
 
-
 def main(page: ft.Page):
     page.title = "Träningsakademin"
     page.padding = 0
@@ -38,6 +37,7 @@ def main(page: ft.Page):
             open_bridge,
             open_start,
         )
+
     def open_bridge(e=None, message=""):
         bridge_scene(
             page,
@@ -54,7 +54,7 @@ def main(page: ft.Page):
         forest_scene(page, button_style, open_ruin, open_bridge)
 
     def open_ruin(e=None):
-            ruin_scene(page, button_style, search_ruin, open_forest)
+        ruin_scene(page, button_style, search_ruin, open_forest)
 
     def open_ending(e=None):
         ending_scene(page, player, button_style, restart)
@@ -76,29 +76,12 @@ def main(page: ft.Page):
         player["points"] = story.add_ruin_points(player["points"])
         open_ending()
 
-    def show_ending(e=None):
-        page.controls.clear()
-        page.add(
-            ft.Column(
-                controls=[
-                    ft.Text("Äventyret är slut!", size=28),
-                    ft.Text(f"Du fick {player['points']} poäng."),
-                    ft.Button(
-                        "Börja om",
-                        on_click=restart,
-                        style=button_style,
-                    ),
-                ],
-                spacing=20,
-            )
-        )
-        page.update()
-
     def restart(e):
         player["strength"] = 34
         player["counter"] = 0
         player["points"] = 0
         open_start()
+
     open_start()
 
 
