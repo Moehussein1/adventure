@@ -5,7 +5,7 @@ from Scener.Start import show_start
 from Scener.academy import show_academy
 from Scener.bridge import show_bridge as bridge_scene
 from Scener.forest import show_forest as forest_scene
-
+from Scener.ruin import show_ruin as ruin_scene
 
 
 
@@ -49,8 +49,12 @@ def main(page: ft.Page):
     def open_start(e=None):
         show_start(page, button_style, open_academy)
 
-    def open_forest(    e=None):
-        forest_scene(page, button_style, show_ruin, open_bridge)
+    def open_forest(e=None):
+        forest_scene(page, button_style, open_ruin, open_bridge)
+
+        def open_ruin(e=None):
+            ruin_scene(page, button_style, search_ruin, open_forest)
+
 
     def train(e):
         player["strength"], player["counter"] = shop.LearningAcademy(
@@ -92,44 +96,6 @@ def main(page: ft.Page):
         player["counter"] = 0
         player["points"] = 0
         open_start()
-
-    def show_ruin(e=None):
-        page.controls.clear()
-        page.add(
-            ft.Stack(
-                expand=True,
-                fit=ft.StackFit.EXPAND,
-                alignment=ft.Alignment.CENTER,
-                controls=[
-                    ft.Image(src="assets/ruin.png", fit=ft.BoxFit.COVER),
-                    ft.Container(
-                        bgcolor=ft.Colors.BLACK_54,
-                        padding=25,
-                        border_radius=12,
-                        content=ft.Column(
-                            controls=[
-                                ft.Text("Ruinen", size=28),
-                                ft.Text("Du hittar en gammal ruin i skogen."),
-                                ft.Button(
-                                    "Undersök ruinen",
-                                    on_click=search_ruin,
-                                    style=button_style,
-                                ),
-                                ft.Button(
-                                    "Tillbaka till skogen",
-                                    on_click=open_forest,
-                                    style=button_style,
-                                ),
-                            ],
-                            spacing=20,
-                            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                        ),
-                    ),
-                ],
-            )
-        )
-        page.update()
-
     open_start()
 
 
