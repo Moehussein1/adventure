@@ -1,7 +1,7 @@
 import flet as ft
 
 
-def show_ruin(page, button_style, search_ruin, go_to_forest):
+def show_ruin(page, button_style, search_ruin, leave_ruin, go_to_forest):
     page.controls.clear()
     page.add(
         ft.Stack(
@@ -21,6 +21,11 @@ def show_ruin(page, button_style, search_ruin, go_to_forest):
                             ft.Button(
                                 "Undersök ruinen",
                                 on_click=search_ruin,
+                                style=button_style,
+                            ),
+                            ft.Button(
+                                "Lämna ruinen",
+                                on_click=leave_ruin,
                                 style=button_style,
                             ),
                             ft.Button(

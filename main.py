@@ -54,7 +54,7 @@ def main(page: ft.Page):
         forest_scene(page, button_style, open_ruin, open_bridge)
 
     def open_ruin(e=None):
-        ruin_scene(page, button_style, search_ruin, open_forest)
+        ruin_scene(page, button_style, search_ruin, leave_ruin, open_forest)
 
     def open_ending(e=None):
         ending_scene(page, player, button_style, restart)
@@ -74,6 +74,9 @@ def main(page: ft.Page):
 
     def search_ruin(e):
         player["points"] = story.add_ruin_points(player["points"])
+        open_ending()
+
+    def leave_ruin(e):
         open_ending()
 
     def restart(e):
