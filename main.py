@@ -6,6 +6,7 @@ from Scener.academy import show_academy
 from Scener.bridge import show_bridge as bridge_scene
 from Scener.forest import show_forest as forest_scene
 from Scener.ruin import show_ruin as ruin_scene
+from Scener.ending import show_ending as ending_scene
 
 
 
@@ -52,9 +53,11 @@ def main(page: ft.Page):
     def open_forest(e=None):
         forest_scene(page, button_style, open_ruin, open_bridge)
 
-        def open_ruin(e=None):
+    def open_ruin(e=None):
             ruin_scene(page, button_style, search_ruin, open_forest)
 
+    def open_ending(e=None):
+        ending_scene(page, player, button_style, restart)
 
     def train(e):
         player["strength"], player["counter"] = shop.LearningAcademy(
@@ -71,7 +74,7 @@ def main(page: ft.Page):
 
     def search_ruin(e):
         player["points"] = story.add_ruin_points(player["points"])
-        show_ending()
+        open_ending()
 
     def show_ending(e=None):
         page.controls.clear()
