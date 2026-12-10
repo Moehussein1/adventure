@@ -17,6 +17,7 @@ def main(page: ft.Page):
         "strength": 34,
         "counter": 0,
         "points": 0,
+        "helped_traveler": False,
     }
 
     button_style = ft.ButtonStyle(
@@ -51,7 +52,14 @@ def main(page: ft.Page):
         show_start(page, button_style, open_academy)
 
     def open_forest(e=None):
-        forest_scene(page, button_style, open_ruin, open_bridge)
+        forest_scene(
+            page,
+            player,
+            button_style,
+            help_traveler,
+            open_ruin,
+            open_bridge,
+        )
 
     def open_ruin(e=None):
         ruin_scene(page, button_style, search_ruin, leave_ruin, open_forest)
@@ -72,6 +80,13 @@ def main(page: ft.Page):
         else:
             open_bridge(message="Du är inte tillräckligt stark ännu. Träna mer!")
 
+    def help_traveler(e):
+        if not player["helped_traveler"]:
+            player["points"] += 5
+            player["helped_traveler"] = True
+
+        open_ruin()
+
     def search_ruin(e):
         player["points"] = story.add_ruin_points(player["points"])
         open_ending()
@@ -83,6 +98,7 @@ def main(page: ft.Page):
         player["strength"] = 34
         player["counter"] = 0
         player["points"] = 0
+        player["helped_traveler"] = False
         open_start()
 
     open_start()

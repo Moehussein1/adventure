@@ -1,7 +1,12 @@
 import flet as ft
 
 
-def show_forest(page, button_style, go_to_ruin, go_to_bridge):
+def show_forest(page, player, button_style, help_traveler, go_to_ruin, go_to_bridge):
+    if player["helped_traveler"]:
+        text = "Du har redan hjälpt vandraren."
+    else:
+        text = "En skadad vandrare ber om hjälp."
+
     page.controls.clear()
     page.add(
         ft.Stack(
@@ -17,11 +22,15 @@ def show_forest(page, button_style, go_to_ruin, go_to_bridge):
                     content=ft.Column(
                         controls=[
                             ft.Text("Skogen", size=28),
-                            ft.Text(
-                                "Du har kommit över bron och gått in i skogen."
+                            ft.Text(text),
+                            ft.Button(
+                                "Hjälp vandraren (+5 poäng)",
+                                on_click=help_traveler,
+                                style=button_style,
+                                disabled=player["helped_traveler"],
                             ),
                             ft.Button(
-                                "Gå till ruinen",
+                                "Fortsätt till ruinen",
                                 on_click=go_to_ruin,
                                 style=button_style,
                             ),
