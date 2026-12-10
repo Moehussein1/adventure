@@ -81,9 +81,11 @@ def main(page: ft.Page):
             open_bridge(message="Du är inte tillräckligt stark ännu. Träna mer!")
 
     def help_traveler(e):
-        if not player["helped_traveler"]:
-            player["points"] += 5
-            player["helped_traveler"] = True
+        player["points"], player["helped_traveler"] = story.help_traveler(
+            player["points"],
+            player["helped_traveler"],
+        )
+        open_ruin()
 
         open_ruin()
 
